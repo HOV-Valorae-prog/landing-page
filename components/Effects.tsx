@@ -8,7 +8,22 @@ export default function Effects() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+        e.target.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
+          const end = Number(el.dataset.count);
+          if (reduce) { el.textContent = String(end); return; }
+          const t0 = performance.now();
+          const tick = (t: number) => {
+            const k = Math.min(1, (t - t0) / 1400);
+            el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3))));
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }
     }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
     document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 

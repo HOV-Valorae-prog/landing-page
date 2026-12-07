@@ -8,9 +8,9 @@ const serif = Cormorant_Garamond({ subsets: ["latin"], weight: ["400", "500", "6
 const sans = Jost({ subsets: ["latin"], weight: ["300", "400", "500"], variable: "--f-sans" });
 
 export const metadata: Metadata = {
-  title: `${BRAND} — bridal styling for the bride you already are`,
-  description: "Personal bridal styling for Pakistani brides: the silhouettes, colours, fabrics and jewellery that make you glow, for every event from Mehndi to Walima.",
-  openGraph: { title: BRAND, description: "Bridal styling for the bride you already are.", type: "website" },
+  title: `${BRAND} — Digitising the bridal industry, one connection at a time`,
+  description: "Valorae is building a connected digital ecosystem for Pakistan's bridal-wear industry, bringing brides, boutiques, designers and artisans together through technology and intelligent matching.",
+  openGraph: { title: BRAND, description: "Digitising the bridal industry, one connection at a time.", type: "website" },
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#3d1219" };
 
