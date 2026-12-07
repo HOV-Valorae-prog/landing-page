@@ -4,7 +4,7 @@ export const CALC_URL = (process.env.NEXT_PUBLIC_CALCULATOR_URL || "https://brid
 export const FEEDBACK_API = `${CALC_URL}/api/feedback`;
 export const HANDLE = (process.env.NEXT_PUBLIC_INSTAGRAM_HANDLE || "hov_valorae").replace(/^@/, "");
 export const IG_URL = `https://instagram.com/${HANDLE}`;
-export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "";
+export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "houseofvalestra@gmail.com";
 
 export type Status = "Pilot" | "Live tool" | "In development" | "Initial rollout" | "Expansion" | "Future" | "Long-term";
 export const PHASE: Record<Status, "now" | "next" | "later"> = {
