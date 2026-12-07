@@ -2,7 +2,7 @@ import Effects from "@/components/Effects";
 import Nav from "@/components/Nav";
 import Network from "@/components/Network";
 import Enquiry from "@/components/Enquiry";
-import { BRAND, CALC_URL, CONTACT_EMAIL, FEEDBACK_API, HANDLE, IG_URL, IMPACT, PARTNERS, PHASE, REVENUE, SEEKING, VERTICALS } from "@/lib/site";
+import { BRAND, CALC_URL, CONTACT_EMAIL, HANDLE, IG_URL, IMPACT, PARTNERS, PHASE, REVENUE, SEEKING, VERTICALS } from "@/lib/site";
 
 const CRAFTS = ["Zardozi", "Dabka", "Naqshi", "Tilla", "Threadwork", "Gota", "Banarasi", "Raw silk", "Tissue", "Organza", "Kundan", "Couture"];
 
@@ -243,7 +243,7 @@ export default function Home() {
               <li><span>Based in</span>Lahore, Pakistan</li>
             </ul>
           </div>
-          <div className="reveal d1"><Enquiry api={FEEDBACK_API} /></div>
+          <div className="reveal d1"><Enquiry api="/api/enquiry" /></div>
         </div>
       </section>
 
