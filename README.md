@@ -28,3 +28,16 @@ All text (verticals, impact, revenue, partners) lives in `lib/site.ts` and `app/
 npm install
 npm run dev
 ```
+
+## Optional settings (Railway → Variables)
+
+| Variable | What it does |
+|---|---|
+| `NEXT_PUBLIC_WHATSAPP` | WhatsApp number with country code (e.g. `923001234567`). Shows "Ask on WhatsApp" buttons. |
+| `NEXT_PUBLIC_REPLY_TIME` | Reply promise shown under the form (default `24 hours`). |
+| `NEXT_PUBLIC_BRIDES_COUNT` | Brides who used the style tool. Shown in the proof strip and investor traction once set. |
+| `NEXT_PUBLIC_INTRODUCTIONS`, `NEXT_PUBLIC_ORDERS` | Investor traction figures, hidden until set. |
+| `NEXT_PUBLIC_MARKET` | Market size line with its source, hidden until set. |
+| `NEXT_PUBLIC_RAISING` | e.g. `PKR 10M to reach 50 boutiques by Dec 2027`, hidden until set. |
+
+Hero photo: add `public/hero.jpg` (portrait, about 3:4). Founder story: set `FOUNDER_STORY` in `app/page.tsx`.

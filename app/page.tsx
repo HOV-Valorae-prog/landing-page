@@ -1,15 +1,16 @@
 import Effects from "@/components/Effects";
 import Nav from "@/components/Nav";
-import Network from "@/components/Network";
+import HeroImage from "@/components/HeroImage";
 import Enquiry from "@/components/Enquiry";
-import { BRAND, CALC_URL, CONTACT_EMAIL, HANDLE, IG_URL, IMPACT, PARTNERS, PHASE, REVENUE, SEEKING, VERTICALS } from "@/lib/site";
+import { BRAND, CALC_URL, CONTACT_EMAIL, FACTS, HANDLE, IG_URL, REPLY_TIME, WHATSAPP, waLink } from "@/lib/site";
 
-const CRAFTS = ["Zardozi", "Dabka", "Naqshi", "Tilla", "Threadwork", "Gota", "Banarasi", "Raw silk", "Tissue", "Organza", "Kundan", "Couture"];
+// Founder story: fill in to show "Why I started Valorae" with her own words.
+const FOUNDER_STORY = "";
 
-function Head({ n, k, title, sub, center = false, light = false }: { n: string; k: string; title: React.ReactNode; sub?: string; center?: boolean; light?: boolean }) {
+function Head({ k, title, sub, light = false }: { k: string; title: React.ReactNode; sub?: string; light?: boolean }) {
   return (
-    <div className={`head reveal ${center ? "center" : ""} ${light ? "light" : ""}`}>
-      <p className="kicker"><span>{n}</span>{k}</p>
+    <div className={`head reveal ${light ? "light" : ""}`}>
+      <p className="kicker">{k}</p>
       <h2>{title}</h2>
       {sub && <p className="sub">{sub}</p>}
     </div>
@@ -17,233 +18,154 @@ function Head({ n, k, title, sub, center = false, light = false }: { n: string; 
 }
 
 export default function Home() {
-  const phases = [
-    { k: "now", t: "Now", d: "Pilot operations in Lahore" },
-    { k: "next", t: "Next", d: "Product & network expansion" },
-    { k: "later", t: "Later", d: "Ecosystem scale & international reach" },
-  ] as const;
+  const proof = [
+    `${FACTS.boutiques} boutiques onboarded`,
+    "Piloting in Lahore",
+    FACTS.brides ? `${FACTS.brides} brides have used the style tool` : "Free style tool live",
+  ];
+  const traction = [
+    `${FACTS.boutiques} boutiques`,
+    FACTS.brides && `${FACTS.brides} brides`,
+    FACTS.introductions && `${FACTS.introductions} introductions`,
+    FACTS.orders && `${FACTS.orders} orders`,
+  ].filter(Boolean).join(", ");
 
   return (
     <>
       <Effects />
-      <Nav brand={BRAND} />
+      <Nav brand={BRAND} calcUrl={CALC_URL} />
 
-      {/* HERO */}
+      {/* 1. TOP OF PAGE */}
       <section className="hero" id="top">
         <div className="grid-bg" aria-hidden />
         <div className="blob b1" /><div className="blob b2" />
         <div className="wrap hero-in">
           <div className="hero-copy">
-            <p className="eyebrow reveal">Bridal-tech · Lahore, Pakistan</p>
-            <h1 className="reveal d1">Digitising the bridal industry, <em>one connection at a time.</em></h1>
-            <p className="hero-sub reveal d2">
-              {BRAND} is building a connected digital ecosystem for Pakistan&apos;s traditional bridal-wear industry, bringing brides,
-              boutiques, designers and skilled artisans together through technology, structured discovery and intelligent matching.
-            </p>
+            <p className="eyebrow reveal">Bridal matching · Lahore</p>
+            <h1 className="reveal d1">Find the right bridal boutique for <em>your budget, style and date.</em></h1>
+            <p className="hero-sub reveal d2">{BRAND} matches brides in Lahore with boutiques and designers who suit them.</p>
             <div className="hero-cta reveal d3">
-              <a className="btn btn-gold" href="#contact">Partner with {BRAND} <span aria-hidden>→</span></a>
-              <a className="btn btn-ghost" href="#ecosystem">Explore the ecosystem</a>
+              <a className="btn btn-gold" href={CALC_URL}>Find my style <span aria-hidden>→</span></a>
+              <a className="btn btn-ghost" href="#contact" data-topic="Boutique">List my boutique</a>
+            </div>
+            <a className="hero-link reveal d3" href="#investors">Investing in bridal-tech? See our plan <span aria-hidden>→</span></a>
+          </div>
+          <div className="hero-art reveal d2"><HeroImage /></div>
+        </div>
+      </section>
+
+      {/* 2. PROOF STRIP */}
+      <section className="proof" aria-label="Where we are">
+        <div className="wrap">
+          <ul className="proof-strip reveal">
+            {proof.map((p) => <li key={p}>{p}</li>)}
+          </ul>
+        </div>
+      </section>
+
+      {/* 3. FOR BRIDES */}
+      <section className="brides" id="brides">
+        <div className="wrap">
+          <Head k="For brides" title={<>Less searching. <em>Better matches.</em></>} />
+          <ol className="steps">
+            <li className="step tilt reveal">
+              <span className="step-n">1</span>
+              <h3>Find your style</h3>
+              <p>Enter your measurements and events to see what suits your shape and skin tone.</p>
+            </li>
+            <li className="step tilt reveal d1">
+              <span className="step-n">2</span>
+              <h3>Tell us what you need</h3>
+              <p>Share your budget, style and wedding date.</p>
+            </li>
+            <li className="step tilt reveal d2">
+              <span className="step-n">3</span>
+              <h3>Meet your matches</h3>
+              <p>We introduce you to boutiques that fit.</p>
+            </li>
+          </ol>
+          <div className="cta-row reveal">
+            <a className="btn btn-dark" href={CALC_URL}>Find my style <span aria-hidden>→</span></a>
+            <a className="text-link" href="#contact" data-topic="Bride">Share your budget &amp; date <span aria-hidden>→</span></a>
+          </div>
+          <p className="fine reveal">Your photo is analysed on your own device and never uploaded.</p>
+        </div>
+      </section>
+
+      {/* 4. FOR BOUTIQUES */}
+      <section className="boutiques" id="boutiques">
+        <div className="wrap split">
+          <div>
+            <Head k="For boutiques" title={<>Meet brides who already fit <em>what you make.</em></>} />
+            <div className="cta-row reveal">
+              <a className="btn btn-dark" href="#contact" data-topic="Boutique">List my boutique <span aria-hidden>→</span></a>
+              {WHATSAPP && <a className="btn btn-line" href={waLink("Hi Valorae, I own a boutique and would like to know more.")} target="_blank" rel="noreferrer">Ask on WhatsApp</a>}
             </div>
           </div>
-          <div className="hero-art reveal d2"><Network /></div>
+          <ul className="benefits">
+            <li className="benefit reveal">
+              <b>Relevant enquiries</b>
+              <p>You see her budget, style and date first.</p>
+            </li>
+            <li className="benefit reveal d1">
+              <b>Pay when you earn</b>
+              <p>5–10% commission on the advance, not the full order.</p>
+            </li>
+            <li className="benefit reveal d2">
+              <b>Start with a pilot</b>
+              <p>Try it for 90 days before a 12-month partnership.</p>
+            </li>
+          </ul>
         </div>
       </section>
 
-      {/* SNAPSHOT */}
-      <section className="snapshot" aria-label="Company snapshot">
-        <div className="wrap"><div className="snap-grid reveal">
-          <div><b>Early-stage</b><span>Moving from product development into pilot operations</span></div>
-          <div><b>Lahore</b><span>Primary market</span></div>
-          <div><b data-count="3">3</b><span>Boutiques onboarded in the pilot</span></div>
-          <div><b data-count="9">9</b><span>Ecosystem verticals planned</span></div>
-          <div><b data-count="90">90</b><span>Day pilot with official partner Naz Couture</span></div>
-        </div></div>
-      </section>
-
-      {/* ABOUT: PROBLEM / SOLUTION */}
-      <section className="about" id="about">
+      {/* 5. FOR INVESTORS */}
+      <section className="investors" id="investors">
         <div className="wrap">
-          <Head n="01" k="The opportunity" title={<>A commercially significant industry, <em>still running offline.</em></>}
-            sub="Pakistan's bridal-wear industry is rich in craftsmanship, but its business ecosystem is fragmented and still depends on referrals, conventional discovery and offline networks." />
-          <div className="ps-grid">
-            <article className="ps reveal">
-              <span className="tag">For brides</span>
-              <h3>Hard to find the right fit</h3>
-              <p>Brides struggle to identify boutiques that match their budget, design preferences and timeline.</p>
-            </article>
-            <article className="ps reveal d1">
-              <span className="tag">For businesses</span>
-              <h3>No structured access to customers</h3>
-              <p>Boutiques and independent bridal businesses lack digital channels to reach relevant customers.</p>
-            </article>
-            <article className="ps solution reveal d2">
-              <span className="tag">The {BRAND} approach</span>
-              <h3>Structured, technology-enabled matching</h3>
-              <p>A discovery and matching infrastructure that connects both sides of the industry, built as an ecosystem rather than a standalone app.</p>
-            </article>
-          </div>
-          <div className="why reveal">
-            <h3>Why now</h3>
-            <ul>
-              <li>Consumers expect convenient, technology-enabled discovery.</li>
-              <li>Traditional businesses need digital infrastructure to stay competitive.</li>
-              <li>Small businesses need cost-effective access to the right customers.</li>
-              <li>Pakistan&apos;s established fashion and textile base is ready for technology-led modernisation.</li>
-            </ul>
+          <Head light k="For investors" title={<>Bringing Pakistan&apos;s bridal market online, <em>starting in Lahore.</em></>} />
+          <dl className="facts reveal">
+            <div><dt>Problem</dt><dd>Brides and boutiques still find each other mostly through referrals.</dd></div>
+            {FACTS.market && <div><dt>Market</dt><dd>{FACTS.market}</dd></div>}
+            <div><dt>Traction</dt><dd>{traction}{FACTS.brides ? "" : "; free style tool live in pilot"}.</dd></div>
+            <div><dt>Revenue</dt><dd>Commission on orders, plus optional boutique subscriptions.</dd></div>
+            {FACTS.raising && <div><dt>Raising</dt><dd>{FACTS.raising}</dd></div>}
+            <div><dt>Next</dt><dd>Designers, fabric suppliers and artisans.</dd></div>
+          </dl>
+          <div className="reveal">
+            <a className="btn btn-gold" href="#contact" data-topic="Investor" data-msg="I'd like to receive the pitch deck.">Request the pitch deck <span aria-hidden>→</span></a>
           </div>
         </div>
       </section>
 
-      {/* CRAFT STRIP */}
-      <div className="marquee" aria-hidden>
-        <div className="track">{[...CRAFTS, ...CRAFTS].map((w, i) => <span key={i}>{w}<i>✦</i></span>)}</div>
-      </div>
-
-      {/* ECOSYSTEM */}
-      <section className="eco" id="ecosystem">
+      {/* 6. FOUNDER */}
+      <section className="team" id="about">
         <div className="wrap">
-          <Head n="02" k="The ecosystem" title={<>Nine verticals. <em>One connected industry.</em></>}
-            sub="The long-term vision is an interconnected ecosystem, built in phases, starting with discovery and business enablement." />
-          <div className="phases">
-            {phases.map((ph, pi) => (
-              <div className={`phase reveal d${pi}`} key={ph.k}>
-                <div className="phase-head"><span className={`dot ${ph.k}`} /><h3>{ph.t}</h3><p>{ph.d}</p></div>
-                <div className="phase-list">
-                  {VERTICALS.filter((v) => PHASE[v.status] === ph.k).map((v) => (
-                    <article className="vert tilt" key={v.name}>
-                      <div className="vert-top"><h4>{v.name}</h4><span className={`status ${ph.k}`}>{v.status}</span></div>
-                      <p>{v.text}</p>
-                      {v.link && <a href={CALC_URL} className="vert-link">Try the tool <span aria-hidden>→</span></a>}
-                    </article>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* NATIONAL IMPACT */}
-      <section className="impact" id="impact">
-        <div className="wrap">
-          <Head n="03" k="National impact" light title={<>Supporting Pakistan&apos;s <em>digital, SME and craft economy.</em></>}
-            sub="The bridal-wear sector is built on small businesses, independent designers, women entrepreneurs and skilled artisans. Here is where Valorae aims to contribute." />
-          <div className="impact-grid reveal">
-            {IMPACT.map((x, i) => (
-              <article className="imp" key={x.k}>
-                <span className="imp-k">{x.k}</span>
-                <h3>{x.t}</h3>
-                <p>{x.d}</p>
-              </article>
-            ))}
-          </div>
-          <p className="note reveal">These are intended contributions and long-term opportunities, not claims of employment, export or training outcomes already achieved.</p>
-        </div>
-      </section>
-
-      {/* BUSINESS MODEL */}
-      <section className="model" id="model">
-        <div className="wrap">
-          <Head n="04" k="Business model" title={<>Revenue built on <em>measurable introductions.</em></>}
-            sub="A mix of transaction and subscription revenue that keeps the barrier to entry low for boutiques." />
-          <div className="flow reveal" aria-label="How a transaction works">
-            <div className="fstep"><span>1</span><b>Bride</b><p>Matched by budget, style and timeline</p></div>
-            <div className="farrow" aria-hidden />
-            <div className="fstep"><span>2</span><b>Boutique</b><p>Receives a 50% advance from the customer</p></div>
-            <div className="farrow" aria-hidden />
-            <div className="fstep gold"><span>3</span><b>{BRAND}</b><p>5–10% commission on the advance received</p></div>
-          </div>
-          <div className="model-grid">
-            <div className="rev reveal">
-              <h3>Revenue streams</h3>
-              <ul>
-                {REVENUE.map((r) => (
-                  <li key={r.t}><div><b>{r.t}</b><p>{r.d}</p></div>{r.future && <span className="status later">Future</span>}</li>
-                ))}
-              </ul>
+          <article className="founder reveal">
+            <div className="avatar" aria-hidden>NI</div>
+            <div>
+              <p className="kicker">{FOUNDER_STORY ? `Why I started ${BRAND}` : "Founder"}</p>
+              <h3>Namirah Islam</h3>
+              <p className="role">Founder &amp; CEO, {BRAND}</p>
+              <p>{FOUNDER_STORY || `Namirah leads ${BRAND}'s product, boutique partnerships and strategy from Lahore.`}</p>
             </div>
-            <div className="terms reveal d1">
-              <h3>Partnership framework</h3>
-              <dl>
-                <div><dt data-count="90">90</dt><dd>Day initial pilot</dd></div>
-                <div><dt data-count="12">12</dt><dd>Month partnership after the pilot</dd></div>
-              </dl>
-              <ul className="ticks">
-                <li>Commission on the advance, not the total order value</li>
-                <li>Optional monthly fee for select partners</li>
-                <li>Lead-based model for emerging partners</li>
-                <li>Fair, compatibility-led lead distribution</li>
-                <li>Shared promotional responsibilities</li>
-              </ul>
-            </div>
-          </div>
+          </article>
         </div>
       </section>
 
-      {/* SEEKING */}
-      <section className="seeking" id="seeking">
-        <div className="wrap">
-          <Head n="05" k="What we're seeking" center title={<>Let&apos;s build it <em>together.</em></>} />
-          <div className="seek-grid">
-            {SEEKING.map((s, i) => (
-              <article className={`seek tilt reveal d${i % 3}`} key={s.t}>
-                <span className="seek-n">0{i + 1}</span>
-                <h3>{s.t}</h3>
-                <p>{s.d}</p>
-              </article>
-            ))}
-          </div>
-          <div className="center reveal"><a className="btn btn-dark" href="#contact">Start a conversation <span aria-hidden>→</span></a></div>
-        </div>
-      </section>
-
-      {/* TEAM & PARTNERS */}
-      <section className="team" id="team">
-        <div className="wrap">
-          <Head n="06" k="Leadership & partners" title={<>The people <em>behind {BRAND}.</em></>} />
-          <div className="team-grid">
-            <article className="founder reveal">
-              <div className="avatar" aria-hidden>NI</div>
-              <div>
-                <h3>Namirah Islam</h3>
-                <p className="role">Founder &amp; Chief Executive Officer</p>
-                <p>Responsible for {BRAND}&apos;s vision, product direction, strategic development, technology initiatives and boutique partnerships.</p>
-                <ul className="chips">
-                  {["Business strategy", "Product development", "Industry partnerships", "Commercial framework", "Investor & institutional engagement", "Operations"].map((c) => <li key={c}>{c}</li>)}
-                </ul>
-              </div>
-            </article>
-            <div className="partners">
-              {PARTNERS.map((p, i) => (
-                <article className={`partner tilt reveal d${i + 1}`} key={p.name}>
-                  <div className="mono"><span>{p.mono}</span></div>
-                  <div>
-                    <span className="tag">{p.role}</span>
-                    <h3>{p.name}</h3>
-                    <p>{p.text}</p>
-                    {p.link && <a href={p.link} target="_blank" rel="noreferrer">{p.linkText}</a>}
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT */}
+      {/* 7. CONTACT */}
       <section className="contact" id="contact">
         <div className="wrap split">
           <div className="reveal">
-            <p className="kicker light"><span>07</span>Contact</p>
-            <h2>Partner with {BRAND}. <em>Or simply tell us what you think.</em></h2>
-            <p className="sub light">Investors, government bodies, incubators, boutiques, designers and artisans: send us a message and it goes straight to our team. We welcome feedback too.</p>
+            <p className="kicker light">Contact</p>
+            <h2>How can we <em>help?</em></h2>
             <ul className="contact-list">
               {CONTACT_EMAIL && <li><span>Email</span><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>}
+              {WHATSAPP && <li><span>WhatsApp</span><a href={waLink("Hi Valorae")} target="_blank" rel="noreferrer">+{WHATSAPP}</a></li>}
               <li><span>Instagram</span><a href={IG_URL} target="_blank" rel="noreferrer">@{HANDLE}</a></li>
               <li><span>Based in</span>Lahore, Pakistan</li>
             </ul>
           </div>
-          <div className="reveal d1"><Enquiry api="/api/enquiry" /></div>
+          <div className="reveal d1"><Enquiry api="/api/enquiry" replyTime={REPLY_TIME} /></div>
         </div>
       </section>
 
@@ -251,13 +173,13 @@ export default function Home() {
         <div className="wrap foot-in">
           <div>
             <div className="logo">{BRAND}</div>
-            <p>Digitising the bridal industry, one connection at a time.</p>
+            <p>Bridal matching for Lahore.</p>
           </div>
           <nav aria-label="Footer">
-            <a href="#ecosystem">Ecosystem</a>
-            <a href="#impact">Impact</a>
-            <a href="#model">Business model</a>
-            <a href={CALC_URL}>Style Guide Calculator</a>
+            <a href="#brides">For brides</a>
+            <a href="#boutiques">For boutiques</a>
+            <a href="#investors">Investors</a>
+            <a href={CALC_URL}>Find my style</a>
             <a href={IG_URL} target="_blank" rel="noreferrer">Instagram</a>
             <a href={`${CALC_URL}/privacy`}>Privacy</a>
           </nav>
