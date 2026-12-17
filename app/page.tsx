@@ -52,7 +52,7 @@ export default function Home() {
               <a className="btn btn-gold" href={CALC_URL}>Find my style <span aria-hidden>→</span></a>
               <a className="btn btn-ghost" href="#contact" data-topic="Boutique">List my boutique</a>
             </div>
-            <a className="hero-link reveal d3" href="#investors">Investing in bridal-tech? See our plan <span aria-hidden>→</span></a>
+            <a className="hero-link reveal d3" href="#investors">Following bridal-tech? See our progress <span aria-hidden>→</span></a>
           </div>
           <div className="hero-art reveal d2"><Network /></div>
         </div>
@@ -132,11 +132,11 @@ export default function Home() {
             {FACTS.market && <div><dt>Market</dt><dd>{FACTS.market}</dd></div>}
             <div><dt>Traction</dt><dd>Official partner Naz Couture; {traction}{FACTS.brides ? "" : "; free style tool live in pilot"}.</dd></div>
             <div><dt>Revenue</dt><dd>Commission on orders, plus optional boutique subscriptions.</dd></div>
-            {FACTS.raising && <div><dt>Raising</dt><dd>{FACTS.raising}</dd></div>}
             <div><dt>Next</dt><dd>Designers, fabric suppliers and artisans.</dd></div>
           </dl>
           <div className="reveal">
-            <a className="btn btn-gold" href="#contact" data-topic="Investor" data-msg="I'd like to receive the pitch deck.">Request the pitch deck <span aria-hidden>→</span></a>
+            <a className="btn btn-gold" href="#contact" data-topic="Investor" data-msg="I'd like to receive Valorae's pilot updates.">Follow our pilot <span aria-hidden>→</span></a>
+            <p className="pilot-note">We&apos;re focused on our Lahore pilot. Leave your details and we&apos;ll share our progress as it happens.</p>
           </div>
         </div>
       </section>

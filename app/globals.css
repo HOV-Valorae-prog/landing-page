@@ -376,3 +376,4 @@ section { position: relative; padding: clamp(80px, 11vw, 140px) 0; }
 .sig { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
 .sig h3 { font-size: 28px; }
 @media (max-width: 600px) { .story-p .q { position: static; display: block; height: .5em; } .proof-strip li { font-size: 17px; } }
+.pilot-note { margin-top: 18px; max-width: 520px; font-size: 15px; color: rgba(255,255,255,.7); }

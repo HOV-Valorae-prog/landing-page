@@ -38,6 +38,5 @@ npm run dev
 | `NEXT_PUBLIC_BRIDES_COUNT` | Brides who used the style tool. Shown in the proof strip and investor traction once set. |
 | `NEXT_PUBLIC_INTRODUCTIONS`, `NEXT_PUBLIC_ORDERS` | Investor traction figures, hidden until set. |
 | `NEXT_PUBLIC_MARKET` | Market size line with its source, hidden until set. |
-| `NEXT_PUBLIC_RAISING` | e.g. `PKR 10M to reach 50 boutiques by Dec 2027`, hidden until set. |
 
 Hero photo: add `public/hero.jpg` (portrait, about 3:4). Founder story: set `FOUNDER_STORY` in `app/page.tsx`.

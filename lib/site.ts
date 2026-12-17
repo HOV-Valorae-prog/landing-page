@@ -18,5 +18,4 @@ export const FACTS = {
   introductions: process.env.NEXT_PUBLIC_INTRODUCTIONS || "",
   orders: process.env.NEXT_PUBLIC_ORDERS || "",
   market: process.env.NEXT_PUBLIC_MARKET || "",
-  raising: process.env.NEXT_PUBLIC_RAISING || "",
 };
