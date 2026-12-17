@@ -368,3 +368,11 @@ section { position: relative; padding: clamp(80px, 11vw, 140px) 0; }
   .cta-row .btn { width: 100%; }
 }
 @media (max-width: 900px) { .arch { width: min(78%, 320px); } }
+.team .wrap { display: flex; flex-direction: column; gap: 22px; max-width: 900px; }
+.team .founder, .team .partner { max-width: none; margin: 0; }
+.founder.story { align-items: start; }
+.story-p { font: 400 clamp(19px, 1.9vw, 22px) / 1.6 var(--f-serif), serif; color: var(--ink) !important; margin-bottom: 16px; position: relative; }
+.story-p .q { position: absolute; left: -0.55em; top: -0.25em; font-size: 2.4em; line-height: 1; color: var(--gold); }
+.sig { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.sig h3 { font-size: 28px; }
+@media (max-width: 600px) { .story-p .q { position: static; display: block; height: .5em; } .proof-strip li { font-size: 17px; } }

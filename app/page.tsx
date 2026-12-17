@@ -1,11 +1,14 @@
 import Effects from "@/components/Effects";
 import Nav from "@/components/Nav";
-import HeroImage from "@/components/HeroImage";
+import Network from "@/components/Network";
 import Enquiry from "@/components/Enquiry";
 import { BRAND, CALC_URL, CONTACT_EMAIL, FACTS, HANDLE, IG_URL, REPLY_TIME, WHATSAPP, waLink } from "@/lib/site";
 
 // Founder story: fill in to show "Why I started Valorae" with her own words.
-const FOUNDER_STORY = "";
+const FOUNDER_STORY = [
+  "Valorae was born out of a personal experience that revealed a much larger gap in Lahore’s bridal industry. During my own wedding preparations, I found how difficult it was to discover the right boutiques, navigate scattered options, and find businesses that genuinely understood my requirements. What should have been an exciting experience often became overwhelming, time-consuming, and frustrating.",
+  "I realised that the problem wasn't a lack of talent or options, but a lack of connection between customers and the businesses that could serve them. With Valorae, I set out to bridge that gap by bringing structure, accessibility, and technology to bridal discovery, while creating greater visibility and opportunities for the businesses that make this industry what it is.",
+];
 
 function Head({ k, title, sub, light = false }: { k: string; title: React.ReactNode; sub?: string; light?: boolean }) {
   return (
@@ -19,6 +22,7 @@ function Head({ k, title, sub, light = false }: { k: string; title: React.ReactN
 
 export default function Home() {
   const proof = [
+    "Official partner: Naz Couture",
     `${FACTS.boutiques} boutiques onboarded`,
     "Piloting in Lahore",
     FACTS.brides ? `${FACTS.brides} brides have used the style tool` : "Free style tool live",
@@ -50,7 +54,7 @@ export default function Home() {
             </div>
             <a className="hero-link reveal d3" href="#investors">Investing in bridal-tech? See our plan <span aria-hidden>→</span></a>
           </div>
-          <div className="hero-art reveal d2"><HeroImage /></div>
+          <div className="hero-art reveal d2"><Network /></div>
         </div>
       </section>
 
@@ -126,7 +130,7 @@ export default function Home() {
           <dl className="facts reveal">
             <div><dt>Problem</dt><dd>Brides and boutiques still find each other mostly through referrals.</dd></div>
             {FACTS.market && <div><dt>Market</dt><dd>{FACTS.market}</dd></div>}
-            <div><dt>Traction</dt><dd>{traction}{FACTS.brides ? "" : "; free style tool live in pilot"}.</dd></div>
+            <div><dt>Traction</dt><dd>Official partner Naz Couture; {traction}{FACTS.brides ? "" : "; free style tool live in pilot"}.</dd></div>
             <div><dt>Revenue</dt><dd>Commission on orders, plus optional boutique subscriptions.</dd></div>
             {FACTS.raising && <div><dt>Raising</dt><dd>{FACTS.raising}</dd></div>}
             <div><dt>Next</dt><dd>Designers, fabric suppliers and artisans.</dd></div>
@@ -140,13 +144,24 @@ export default function Home() {
       {/* 6. FOUNDER */}
       <section className="team" id="about">
         <div className="wrap">
-          <article className="founder reveal">
+          <article className="founder story reveal">
             <div className="avatar" aria-hidden>NI</div>
             <div>
-              <p className="kicker">{FOUNDER_STORY ? `Why I started ${BRAND}` : "Founder"}</p>
-              <h3>Namirah Islam</h3>
-              <p className="role">Founder &amp; CEO, {BRAND}</p>
-              <p>{FOUNDER_STORY || `Namirah leads ${BRAND}'s product, boutique partnerships and strategy from Lahore.`}</p>
+              <p className="kicker">Why I started {BRAND}</p>
+              {FOUNDER_STORY.map((para, i) => <p className="story-p" key={i}>{para}</p>)}
+              <div className="sig">
+                <h3>Namirah Islam</h3>
+                <p className="role">Founder &amp; CEO, {BRAND}</p>
+              </div>
+            </div>
+          </article>
+          <article className="partner official tilt reveal d1">
+            <div className="mono"><span>NC</span></div>
+            <div>
+              <span className="tag">Official partner</span>
+              <h3>Naz Couture</h3>
+              <p>Bridal couture house and {BRAND}&apos;s official boutique partner.</p>
+              <a href="https://instagram.com/naz_couture_official" target="_blank" rel="noreferrer">@naz_couture_official</a>
             </div>
           </article>
         </div>
